@@ -11,8 +11,8 @@
     "fallback": "In deiner Sprache gibt es keinen Artikel, deshalb wird der englische angezeigt.",
     "ambiguous": "Mehrere Wikipedia-Artikel passen zu „{{term}}“.",
     "notFound": "Kein Wikipedia-Artikel zu „{{term}}“ gefunden. Kein Problem, du kannst die Erinnerung trotzdem speichern.",
-    "timeout": "Wikipedia hat zu lange gebraucht.",
-    "error": "Wikipedia ist gerade nicht erreichbar.",
+    "timeout": "Wikipedia hat zu lange gebraucht. Kein Problem: Du kannst die Erinnerung trotzdem speichern oder es noch einmal versuchen.",
+    "error": "Wikipedia ist gerade nicht erreichbar. Kein Problem: Du kannst die Erinnerung trotzdem speichern oder es noch einmal versuchen.",
     "offline": "Du bist offline. Der Kontext lädt wieder, sobald du online bist.",
     "retry": "Erneut versuchen",
     "meta": "{{source}} · {{fetched}}"

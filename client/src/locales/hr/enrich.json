@@ -11,8 +11,8 @@
     "fallback": "Na vašem jeziku nema članka, pa je prikazan engleski.",
     "ambiguous": "Više članaka na Wikipediji odgovara pojmu „{{term}}”.",
     "notFound": "Na Wikipediji nema članka za „{{term}}”. To je u redu, sjećanje i dalje možete spremiti.",
-    "timeout": "Wikipedija predugo odgovara.",
-    "error": "Wikipedija trenutačno nije dostupna.",
+    "timeout": "Wikipedija predugo odgovara. To je u redu: sjećanje i dalje možete spremiti ili pokušati ponovno.",
+    "error": "Wikipedija trenutačno nije dostupna. To je u redu: sjećanje i dalje možete spremiti ili pokušati ponovno.",
     "offline": "Niste na mreži. Kontekst će se učitati kad se veza vrati.",
     "retry": "Pokušaj ponovno",
     "meta": "{{source}} · {{fetched}}"

@@ -63,7 +63,7 @@ export default function CapturePage() {
   }
 
   async function onSave() {
-    if (!draft?.statement.trim()) {
+    if (!draft || !extractMemory(draft.statement)) {
       setInputError('capture.errors.statementRequired');
       inputRef.current.focus();
       return;
@@ -143,6 +143,7 @@ export default function CapturePage() {
           value={text}
           onChange={(e) => {
             setText(e.target.value);
+            if (inputError) setInputError('');
             if (save.status !== 'saving') setSave({ status: 'idle' });
           }}
           placeholder={t('capture.inputPlaceholder')}
@@ -186,9 +187,14 @@ export default function CapturePage() {
               aria-busy={save.status === 'saving'}
               aria-describedby={online ? undefined : 'offline-save-hint'}
             >
+              {save.status === 'saving' && <span className="spinner" aria-hidden="true" />}
               {save.status === 'saving' ? t('capture.saving') : t('capture.save')}
             </button>
-            {!online && <p id="offline-save-hint" className="muted small">{t('offline.banner')}</p>}
+            {!online && (
+              <p id="offline-save-hint" className="notice warning" role="status">
+                {t('capture.offlineSave')}
+              </p>
+            )}
           </>
         ) : (
           <p className="empty">{t('capture.previewEmpty')}</p>

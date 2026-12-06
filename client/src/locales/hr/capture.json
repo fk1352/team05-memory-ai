@@ -39,6 +39,7 @@
     },
     "entitiesLabel": "Spomenuto",
     "save": "Spremi sjećanje",
+    "offlineSave": "Niste na mreži, pa se ovo još ne može spremiti. Vaš tekst ostaje ovdje. Pritisnite Spremi ponovno kad se veza vrati.",
     "saving": "Spremanje…",
     "sourceInfo": "Zaslon za unos, {{date}}",
     "success": {
@@ -48,7 +49,7 @@
       "quoted": "„{{text}}”"
     },
     "errors": {
-      "statementRequired": "Najprije napišite rečenicu.",
+      "statementRequired": "Najprije napišite kratku rečenicu s riječima, na primjer „Ponedjeljkom imam jogu”.",
       "statementTooLong_one": "Neka bude kraće od {{count}} znaka.",
       "statementTooLong_few": "Neka bude kraće od {{count}} znaka.",
       "statementTooLong_other": "Neka bude kraće od {{count}} znakova.",

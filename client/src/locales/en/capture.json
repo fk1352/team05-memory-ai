@@ -38,6 +38,7 @@
     },
     "entitiesLabel": "Mentioned",
     "save": "Save memory",
+    "offlineSave": "You're offline, so this can't be saved yet. Your text stays here. Press Save again when you're back online.",
     "saving": "Saving…",
     "sourceInfo": "Input screen, {{date}}",
     "success": {
@@ -47,7 +48,7 @@
       "quoted": "“{{text}}”"
     },
     "errors": {
-      "statementRequired": "Write a sentence first.",
+      "statementRequired": "Write a short sentence with words first, for example “I have yoga on Mondays”.",
       "statementTooLong_one": "Keep it under {{count}} character.",
       "statementTooLong_other": "Keep it under {{count}} characters.",
       "paused": "Memory saving is paused, so nothing was saved. You can turn it back on in Privacy.",

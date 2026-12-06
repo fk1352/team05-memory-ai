@@ -38,6 +38,7 @@
     },
     "entitiesLabel": "Erwähnt",
     "save": "Erinnerung speichern",
+    "offlineSave": "Du bist offline, deshalb kann das noch nicht gespeichert werden. Dein Text bleibt hier. Drück noch einmal auf Speichern, sobald du wieder online bist.",
     "saving": "Wird gespeichert…",
     "sourceInfo": "Eingabebildschirm, {{date}}",
     "success": {
@@ -47,7 +48,7 @@
       "quoted": "„{{text}}“"
     },
     "errors": {
-      "statementRequired": "Schreib zuerst einen Satz.",
+      "statementRequired": "Schreib zuerst einen kurzen Satz mit Wörtern, zum Beispiel „Montags habe ich Yoga“.",
       "statementTooLong_one": "Bitte unter {{count}} Zeichen bleiben.",
       "statementTooLong_other": "Bitte unter {{count}} Zeichen bleiben.",
       "paused": "Das Speichern von Erinnerungen ist pausiert, deshalb wurde nichts gespeichert. Du kannst es unter Datenschutz wieder einschalten.",
