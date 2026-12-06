@@ -77,6 +77,7 @@ const en = {
       memoryGone: 'Memory has been deleted',
       detailsLabel: 'Details',
       timeLabel: 'Time',
+      utcLabel: 'Time (UTC)',
       actions: {
         created: 'Memory created',
         updated: 'Memory edited',
@@ -172,6 +173,7 @@ const hr = {
       memoryGone: 'Memorija je izbrisana',
       detailsLabel: 'Detalji',
       timeLabel: 'Vrijeme',
+      utcLabel: 'Vrijeme (UTC)',
       actions: {
         created: 'Memorija stvorena',
         updated: 'Memorija uređena',
@@ -263,6 +265,7 @@ const de = {
       memoryGone: 'Erinnerung wurde gelöscht',
       detailsLabel: 'Details',
       timeLabel: 'Zeit',
+      utcLabel: 'Zeit (UTC)',
       actions: {
         created: 'Erinnerung erstellt',
         updated: 'Erinnerung bearbeitet',
@@ -287,6 +290,14 @@ export const errorKey = (code) =>
 export function formatDateTime(utc, locale) {
   if (!utc) return '';
   return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(utc));
+}
+
+export function formatUtc(utc) {
+  if (!utc) return '';
+  const date = new Date(utc);
+  if (Number.isNaN(date.getTime())) return '';
+  const iso = date.toISOString();
+  return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
 }
 
 export function formatRelative(utc, locale, now = Date.now()) {
