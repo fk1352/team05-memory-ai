@@ -106,8 +106,6 @@ button.entity-chip:hover { border-color: var(--brand); }
 /* Offline notice under Save (UX-06): clear box instead of small grey text */
 .notice.warning { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; margin-top: 12px; }
 
-main
-
 /* Delete the memory you just saved (UX-07) */
 .notice .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .danger-outline-button, .danger-button { min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
@@ -118,8 +116,5 @@ main
 .delete-confirm { box-sizing: border-box; width: 100%; background: #fff; border: 1px solid #fca5a5; border-radius: 12px; padding: 12px 14px; color: #7f1d1d; }
 .delete-confirm p { margin: 0 0 6px; }
 .notice.neutral { background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; }
-tv6124-patch-4
 /* Wikipedia context stays visible after saving (UX-08) */
 .notice.success .entities { width: 100%; }
- main
- main
