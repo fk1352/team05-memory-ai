@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getAuditLogs } from './api';
-import { errorKey, formatDateTime, formatRelative } from './i18n-privacy';
+import { errorKey, formatDateTime, formatRelative, formatUtc } from './i18n-privacy';
 
 const KNOWN_ACTIONS = ['created', 'updated', 'verified', 'flagged', 'deleted', 'paused', 'resumed'];
 
@@ -79,10 +79,20 @@ export default function AuditLogTimeline() {
                 <div className="pv-event-head">
                   <span className="pv-event-title">{actionLabel(event.action_type)}</span>
                   <time dateTime={event.created_at_utc} title={formatDateTime(event.created_at_utc, locale)}>
-                    {formatRelative(event.created_at_utc, locale)}
+                    <span>{formatRelative(event.created_at_utc, locale)}</span>
+                    <span className="pv-event-utc">{formatUtc(event.created_at_utc)}</span>
                   </time>
                 </div>
-                {event.memory_statement && <div dir="auto">{event.memory_statement}</div>}
+                {event.memory_statement ? (
+                  <div dir="auto">{event.memory_statement}</div>
+                ) : (
+                  event.action_type === 'deleted' &&
+                  event.details && (
+                    <div dir="auto" className="pv-event-removed">
+                      {event.details}
+                    </div>
+                  )
+                )}
                 <button
                   type="button"
                   className="pv-details-btn"
@@ -99,6 +109,8 @@ export default function AuditLogTimeline() {
                     <dd>{actionLabel(event.action_type)}</dd>
                     <dt>{t('privacy.audit.timeLabel')}</dt>
                     <dd>{formatDateTime(event.created_at_utc, locale)}</dd>
+                    <dt>{t('privacy.audit.utcLabel')}</dt>
+                    <dd>{formatUtc(event.created_at_utc)}</dd>
                     <dt>{t('privacy.audit.memoryRef')}</dt>
                     <dd>{event.memory_statement ?? t('privacy.audit.memoryGone')}</dd>
                     {event.details && (
