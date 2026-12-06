@@ -83,7 +83,7 @@ export default function CapturePage() {
           rationale: draft.reasons.map((r) => t(r.key, r.values)).join(' '),
         },
       });
-      setSave({ status: 'saved', memory });
+      setSave({ status: 'saved', memory, entities: draft.entities });
       setText('');
       setDraft(null);
     } catch (err) {
@@ -133,6 +133,10 @@ export default function CapturePage() {
             })}
           </p>
           <p className="saved-statement">{t('capture.success.quoted', { text: save.memory.statement })}</p>
+tv6124-patch-4
+          {save.entities?.length > 0 && <EntityList entities={save.entities} />}
+
+ main
           {save.deleteStep === 'confirm' || save.deleteStep === 'deleting' ? (
             <div className="delete-confirm" role="group" aria-labelledby="delete-confirm-title">
               <p id="delete-confirm-title"><strong>{t('capture.deleteSaved.confirmTitle')}</strong></p>
