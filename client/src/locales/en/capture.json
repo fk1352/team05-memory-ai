@@ -19,13 +19,13 @@
     "typeLegend": "Type",
     "type": {
       "fact": "Fact",
-      "inference": "Inference"
+      "inference": "AI guess (inference)"
     },
     "typeHelp": {
-      "fact": "You said it, so it is saved as verified.",
-      "inference": "A guess. It is saved unverified so you can confirm it later."
+      "fact": "You said it yourself, so it is saved as a confirmed fact.",
+      "inference": "An AI guess: you didn't say this directly, so the app only thinks it might be true. It is saved as unconfirmed, and you can confirm or change it later."
     },
-    "confidence": "Confidence: {{value}}",
+    "confidence": "The AI is {{value}} sure",
     "statementLabel": "Memory text",
     "categoryLabel": "Category",
     "whyTitle": "Why this suggestion?",
@@ -38,6 +38,7 @@
     },
     "entitiesLabel": "Mentioned",
     "save": "Save memory",
+    "offlineSave": "You're offline, so this can't be saved yet. Your text stays here. Press Save again when you're back online.",
     "saving": "Saving…",
     "sourceInfo": "Input screen, {{date}}",
     "success": {
@@ -46,8 +47,18 @@
       "another": "Add another memory",
       "quoted": "“{{text}}”"
     },
+    "deleteSaved": {
+      "button": "Delete this memory",
+      "confirmTitle": "Delete this memory?",
+      "confirmBody": "The assistant will forget it. This can't be undone.",
+      "yes": "Yes, delete it",
+      "cancel": "Cancel",
+      "doneTitle": "Memory deleted. The assistant has forgotten it.",
+      "failed": "Couldn't delete it. Try again, or delete it in Privacy.",
+      "privacyLink": "Go to Privacy"
+    },
     "errors": {
-      "statementRequired": "Write a sentence first.",
+      "statementRequired": "Write a short sentence with words first, for example “I have yoga on Mondays”.",
       "statementTooLong_one": "Keep it under {{count}} character.",
       "statementTooLong_other": "Keep it under {{count}} characters.",
       "paused": "Memory saving is paused, so nothing was saved. You can turn it back on in Privacy.",

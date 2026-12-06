@@ -63,7 +63,7 @@ export default function CapturePage() {
   }
 
   async function onSave() {
-    if (!draft?.statement.trim()) {
+    if (!draft || !extractMemory(draft.statement)) {
       setInputError('capture.errors.statementRequired');
       inputRef.current.focus();
       return;
@@ -92,10 +92,26 @@ export default function CapturePage() {
     }
   }
 
+  // UX-07: delete the memory you just saved, right here (with a confirmation step)
+  async function onDeleteSaved() {
+    const { memory } = save;
+    setSave((s) => ({ ...s, deleteStep: 'deleting' }));
+    try {
+      await apiFetch(`/api/memories/${memory.id}`, { method: 'DELETE' });
+      setSave({ status: 'deleted', statement: memory.statement });
+    } catch {
+      setSave((s) => ({ ...s, deleteStep: 'failed' }));
+    }
+  }
+
   const statusRef = useRef(null);
+  const confirmRef = useRef(null);
   useEffect(() => {
-    if (save.status === 'saved' || save.status === 'error') statusRef.current?.focus();
+    if (['saved', 'error', 'deleted'].includes(save.status)) statusRef.current?.focus();
   }, [save.status]);
+  useEffect(() => {
+    if (save.deleteStep === 'confirm') confirmRef.current?.focus();
+  }, [save.deleteStep]);
 
   const describedBy = useMemo(
     () => [ids.hint, ids.count, inputError && ids.error].filter(Boolean).join(' '),
@@ -117,6 +133,47 @@ export default function CapturePage() {
             })}
           </p>
           <p className="saved-statement">{t('capture.success.quoted', { text: save.memory.statement })}</p>
+          {save.deleteStep === 'confirm' || save.deleteStep === 'deleting' ? (
+            <div className="delete-confirm" role="group" aria-labelledby="delete-confirm-title">
+              <p id="delete-confirm-title"><strong>{t('capture.deleteSaved.confirmTitle')}</strong></p>
+              <p>{t('capture.deleteSaved.confirmBody')}</p>
+              <div className="actions">
+                <button
+                  ref={confirmRef}
+                  type="button"
+                  className="danger-button"
+                  onClick={onDeleteSaved}
+                  disabled={save.deleteStep === 'deleting'}
+                  aria-busy={save.deleteStep === 'deleting'}
+                >
+                  {save.deleteStep === 'deleting' && <span className="spinner" aria-hidden="true" />}
+                  {t('capture.deleteSaved.yes')}
+                </button>
+                <button type="button" className="secondary-button" onClick={() => setSave((s) => ({ ...s, deleteStep: null }))}>
+                  {t('capture.deleteSaved.cancel')}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="actions">
+              <button type="button" className="secondary-button" onClick={onClear}>{t('capture.success.another')}</button>
+              <button type="button" className="danger-outline-button" onClick={() => setSave((s) => ({ ...s, deleteStep: 'confirm' }))}>
+                {t('capture.deleteSaved.button')}
+              </button>
+            </div>
+          )}
+          {save.deleteStep === 'failed' && (
+            <p className="field-error" role="alert">
+              {t('capture.deleteSaved.failed')} <Link to="/privacy">{t('capture.deleteSaved.privacyLink')}</Link>
+            </p>
+          )}
+        </div>
+      )}
+
+      {save.status === 'deleted' && (
+        <div ref={statusRef} tabIndex={-1} role="status" className="notice neutral">
+          <h2>{t('capture.deleteSaved.doneTitle')}</h2>
+          <p className="saved-statement">{t('capture.success.quoted', { text: save.statement })}</p>
           <button type="button" className="secondary-button" onClick={onClear}>{t('capture.success.another')}</button>
         </div>
       )}
@@ -143,6 +200,7 @@ export default function CapturePage() {
           value={text}
           onChange={(e) => {
             setText(e.target.value);
+            if (inputError) setInputError('');
             if (save.status !== 'saving') setSave({ status: 'idle' });
           }}
           placeholder={t('capture.inputPlaceholder')}
@@ -186,9 +244,14 @@ export default function CapturePage() {
               aria-busy={save.status === 'saving'}
               aria-describedby={online ? undefined : 'offline-save-hint'}
             >
+              {save.status === 'saving' && <span className="spinner" aria-hidden="true" />}
               {save.status === 'saving' ? t('capture.saving') : t('capture.save')}
             </button>
-            {!online && <p id="offline-save-hint" className="muted small">{t('offline.banner')}</p>}
+            {!online && (
+              <p id="offline-save-hint" className="notice warning" role="status">
+                {t('capture.offlineSave')}
+              </p>
+            )}
           </>
         ) : (
           <p className="empty">{t('capture.previewEmpty')}</p>

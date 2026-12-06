@@ -96,3 +96,23 @@ button.entity-chip:hover { border-color: var(--brand); }
 .skeleton span:nth-child(2) { width: 85%; }
 .skeleton span:nth-child(3) { width: 60%; }
 @keyframes pulse { 50% { opacity: 0.5; } }
+
+/* Loading spinner (UX-06): on Save and while Wikipedia loads */
+.spinner { display: inline-block; width: 1em; height: 1em; margin-right: 8px; vertical-align: -0.15em;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+
+/* Offline notice under Save (UX-06): clear box instead of small grey text */
+.notice.warning { background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; margin-top: 12px; }
+
+/* Delete the memory you just saved (UX-07) */
+.notice .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.danger-outline-button, .danger-button { min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+.danger-outline-button { background: #fff; color: #b91c1c; border: 2px solid #b91c1c; }
+.danger-outline-button:hover { background: #fef2f2; }
+.danger-button { background: #b91c1c; color: #fff; border: 2px solid #b91c1c; }
+.danger-button:disabled { opacity: 0.7; cursor: progress; }
+.delete-confirm { box-sizing: border-box; width: 100%; background: #fff; border: 1px solid #fca5a5; border-radius: 12px; padding: 12px 14px; color: #7f1d1d; }
+.delete-confirm p { margin: 0 0 6px; }
+.notice.neutral { background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; }
