@@ -48,6 +48,16 @@
       "another": "Dodaj još jedno sjećanje",
       "quoted": "„{{text}}”"
     },
+    "deleteSaved": {
+      "button": "Izbriši ovo sjećanje",
+      "confirmTitle": "Izbrisati ovo sjećanje?",
+      "confirmBody": "Asistent će ga zaboraviti. To se ne može poništiti.",
+      "yes": "Da, izbriši",
+      "cancel": "Odustani",
+      "doneTitle": "Sjećanje je izbrisano. Asistent ga je zaboravio.",
+      "failed": "Brisanje nije uspjelo. Pokušajte ponovno ili ga izbrišite u Privatnosti.",
+      "privacyLink": "Idi na Privatnost"
+    },
     "errors": {
       "statementRequired": "Najprije napišite kratku rečenicu s riječima, na primjer „Ponedjeljkom imam jogu”.",
       "statementTooLong_one": "Neka bude kraće od {{count}} znaka.",

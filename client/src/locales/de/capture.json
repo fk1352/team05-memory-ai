@@ -47,6 +47,16 @@
       "another": "Weitere Erinnerung hinzufügen",
       "quoted": "„{{text}}“"
     },
+    "deleteSaved": {
+      "button": "Diese Erinnerung löschen",
+      "confirmTitle": "Diese Erinnerung löschen?",
+      "confirmBody": "Der Assistent vergisst sie. Das kann nicht rückgängig gemacht werden.",
+      "yes": "Ja, löschen",
+      "cancel": "Abbrechen",
+      "doneTitle": "Erinnerung gelöscht. Der Assistent hat sie vergessen.",
+      "failed": "Löschen hat nicht geklappt. Versuch es noch einmal oder lösche sie unter Datenschutz.",
+      "privacyLink": "Zu Datenschutz"
+    },
     "errors": {
       "statementRequired": "Schreib zuerst einen kurzen Satz mit Wörtern, zum Beispiel „Montags habe ich Yoga“.",
       "statementTooLong_one": "Bitte unter {{count}} Zeichen bleiben.",

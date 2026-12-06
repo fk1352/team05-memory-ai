@@ -47,6 +47,16 @@
       "another": "Add another memory",
       "quoted": "“{{text}}”"
     },
+    "deleteSaved": {
+      "button": "Delete this memory",
+      "confirmTitle": "Delete this memory?",
+      "confirmBody": "The assistant will forget it. This can't be undone.",
+      "yes": "Yes, delete it",
+      "cancel": "Cancel",
+      "doneTitle": "Memory deleted. The assistant has forgotten it.",
+      "failed": "Couldn't delete it. Try again, or delete it in Privacy.",
+      "privacyLink": "Go to Privacy"
+    },
     "errors": {
       "statementRequired": "Write a short sentence with words first, for example “I have yoga on Mondays”.",
       "statementTooLong_one": "Keep it under {{count}} character.",
