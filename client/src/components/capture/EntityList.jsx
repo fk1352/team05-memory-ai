@@ -116,7 +116,7 @@ export default function EntityList({ entities }) {
 
         {status === 'loading' && (
           <div className="context-loading">
-            <p>{t('enrich.loading', { term })}</p>
+            <p><span className="spinner" aria-hidden="true" /> {t('enrich.loading', { term })}</p>
             <div className="skeleton" aria-hidden="true"><span /><span /><span /></div>
           </div>
         )}
