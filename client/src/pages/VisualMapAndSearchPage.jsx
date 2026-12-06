@@ -56,6 +56,21 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
       });
   }, []);
 
+  // UX-04: Normalize backend 0..1 decimals (e.g. 0.82 or 1.00) to 0..100 integers
+  const toPct = (v) => {
+    const n = Number(v ?? 82);
+    return n <= 1 ? Math.round(n * 100) : Math.round(n);
+  };
+
+  // UX-02: Map all seeded DB categories into the 4 Map View circles so counts always add up
+  const mapToNodeKey = (cat = '') => {
+    const c = cat.toLowerCase();
+    if (c === 'work') return 'Work';
+    if (c === 'food' || c === 'favorites') return 'Favorites';
+    if (c === 'location' || c === 'travel' || c === 'places') return 'Places';
+    return 'Routines';
+  };
+
   // Filtered memories for Search & Filter (Screens 03, 04, 10)
   const filteredMemories = sortMemoriesByLocale(
     memories.filter((m) => {
@@ -64,8 +79,8 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
         m.statement.toLowerCase().includes(query.toLowerCase()) ||
         m.category.toLowerCase().includes(query.toLowerCase());
       const matchesType = typeFilter === 'all' || m.memory_type === typeFilter;
-      const matchesCat = catFilter === 'all' || m.category.toLowerCase() === catFilter.toLowerCase();
-      const score = m.confidence_score ?? 100;
+      const matchesCat = catFilter === 'all' || mapToNodeKey(m.category).toLowerCase() === catFilter.toLowerCase();
+      const score = toPct(m.confidence_score);
       const matchesConf =
         confFilter === 'all' ||
         (confFilter === 'high' && score >= 80) ||
@@ -86,12 +101,13 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
     setEditCategory(mem.category);
     setEditStatement(mem.statement);
     setEditType(mem.memory_type);
-    setEditConfidence(mem.confidence_score ?? 82);
+    setEditConfidence(toPct(mem.confidence_score));
     setScreen('edit');
   };
 
   const handleSaveEdit = (e) => {
     e.preventDefault();
+    if (!editStatement.trim()) return; // UX-03: prevent blank memories
     const updated = {
       ...selectedMemory,
       category: editCategory,
@@ -111,6 +127,21 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
     }).catch(() => {});
 
     setScreen('detail');
+  };
+
+  // UX-01: Direct delete with confirmation
+  const handleDeleteMemory = (mem) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete this memory?\n\n"${mem.statement}"`
+    );
+    if (!confirmed) return;
+
+    setMemories((prev) => prev.filter((m) => m.id !== mem.id));
+    fetch(`http://localhost:5000/api/memories/${mem.id}`, {
+      method: 'DELETE',
+    }).catch(() => {});
+    setSelectedMemory(null);
+    setScreen('map');
   };
 
   const handleFlagIncorrect = (mem) => {
@@ -250,7 +281,7 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
 
               {/* Category Nodes */}
               {categoryNodes.map((node) => {
-                const count = memories.filter((m) => m.category.toLowerCase() === node.key.toLowerCase()).length;
+                const count = memories.filter((m) => mapToNodeKey(m.category) === node.key).length;
                 return (
                   <button
                     key={node.key}
@@ -290,7 +321,7 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
               {memories.map((m) => (
                 <div key={m.id} onClick={() => openDetail(m)} style={{ padding: '12px', border: '1px solid #cbd5e1', borderRadius: '10px', cursor: 'pointer', background: '#f8fafc' }}>
                   <strong>{m.statement}</strong>
-                  <div style={{ fontSize: '0.8rem', color: '#475569' }}>{m.category} • {formatPercent(m.confidence_score, locale)}</div>
+                  <div style={{ fontSize: '0.8rem', color: '#475569' }}>{m.category} • {formatPercent(toPct(m.confidence_score), locale)}</div>
                 </div>
               ))}
             </div>
@@ -324,7 +355,7 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
                 cursor: 'pointer'
               }}
             >
-              {t('deepDive.factsTab', { count: memories.filter((m) => m.category === selectedCategory && m.memory_type === 'fact').length })}
+              {t('deepDive.factsTab', { count: memories.filter((m) => mapToNodeKey(m.category) === selectedCategory && m.memory_type === 'fact').length })}
             </button>
             <button
               type="button"
@@ -339,13 +370,13 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
                 cursor: 'pointer'
               }}
             >
-              {t('deepDive.inferencesTab', { count: memories.filter((m) => m.category === selectedCategory && m.memory_type === 'inference').length })}
+              {t('deepDive.inferencesTab', { count: memories.filter((m) => mapToNodeKey(m.category) === selectedCategory && m.memory_type === 'inference').length })}
             </button>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {memories
-              .filter((m) => m.category === selectedCategory && m.memory_type === deepDiveTab)
+              .filter((m) => mapToNodeKey(m.category) === selectedCategory && m.memory_type === deepDiveTab)
               .map((m) => (
                 <div
                   key={m.id}
@@ -528,7 +559,7 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
                     <p style={{ margin: '4px 0', fontWeight: 600 }}>{m.statement}</p>
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.78rem', color: '#475569' }}>
                       <span style={{ background: '#e2e8f0', padding: '2px 8px', borderRadius: '999px', fontWeight: 600, color: '#0f172a' }}>
-                        {formatPercent(m.confidence_score, locale)} Conf
+                        {formatPercent(toPct(m.confidence_score), locale)} Conf
                       </span>
                       <span>{m.source_info}</span>
                     </div>
@@ -569,10 +600,10 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
           {/* Confidence Bar */}
           <div style={{ marginBottom: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 600, marginBottom: '4px' }}>
-              <span>{t('detail.confidence', { pct: formatPercent(selectedMemory.confidence_score, locale) })}</span>
+              <span>{t('detail.confidence', { pct: formatPercent(toPct(selectedMemory.confidence_score), locale) })}</span>
             </div>
             <div style={{ height: '8px', background: '#e2e8f0', borderRadius: '999px', overflow: 'hidden' }}>
-              <div style={{ width: `${selectedMemory.confidence_score ?? 82}%`, height: '100%', background: '#0f172a' }} />
+              <div style={{ width: `${toPct(selectedMemory.confidence_score)}%`, height: '100%', background: '#0f172a' }} />
             </div>
           </div>
 
@@ -598,13 +629,20 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
             {selectedMemory.memory_type === 'inference' ? t('detail.correctBtn') : t('detail.editBtn')}
           </button>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '12px' }}>
             <button
               type="button"
               onClick={() => handleFlagIncorrect(selectedMemory)}
               style={{ background: 'none', border: 'none', color: '#b45309', fontWeight: 600, cursor: 'pointer', textDecoration: 'underline' }}
             >
               {t('detail.flagBtn')}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleDeleteMemory(selectedMemory)}
+              style={{ background: '#fee2e2', border: '1px solid #ef4444', color: '#b91c1c', padding: '8px 14px', borderRadius: '8px', fontWeight: 700, cursor: 'pointer' }}
+            >
+              Delete Memory
             </button>
           </div>
         </section>
@@ -637,8 +675,13 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
                 rows={3}
                 value={editStatement}
                 onChange={(e) => setEditStatement(e.target.value)}
-                style={{ width: '100%', padding: '10px', borderRadius: '10px', border: '1px solid #94a3b8', boxSizing: 'border-box' }}
+                style={{ width: '100%', padding: '10px', borderRadius: '10px', border: !editStatement.trim() ? '1px solid #dc2626' : '1px solid #94a3b8', boxSizing: 'border-box' }}
               />
+              {!editStatement.trim() && (
+                <p role="alert" style={{ color: '#dc2626', fontSize: '0.8rem', margin: '4px 0 0', fontWeight: 600 }}>
+                  Memory statement cannot be empty.
+                </p>
+              )}
             </div>
 
             <div>
@@ -662,9 +705,12 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
             </div>
 
             <div>
-              <label htmlFor="edit-conf" style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', marginBottom: '4px' }}>
-                {t('edit.confidence', { pct: formatPercent(editConfidence, locale) })}
+              <label htmlFor="edit-conf" style={{ display: 'block', fontWeight: 600, fontSize: '0.85rem', marginBottom: '2px' }}>
+                AI Confidence: {toPct(editConfidence)}%
               </label>
+              <p style={{ fontSize: '0.75rem', color: '#64748b', margin: '0 0 6px' }}>
+                Indicates how certain the AI is about this memory (not your personal certainty).
+              </p>
               <input
                 id="edit-conf"
                 type="range"
@@ -686,7 +732,13 @@ export default function VisualMapAndSearchPage({ initialTab = 'map' }) {
               </button>
               <button
                 type="submit"
-                style={{ flex: 1, padding: '12px', borderRadius: '10px', border: 'none', background: '#2563eb', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
+                disabled={!editStatement.trim()}
+                style={{
+                  flex: 1, padding: '12px', borderRadius: '10px', border: 'none',
+                  background: !editStatement.trim() ? '#94a3b8' : '#2563eb',
+                  color: '#fff', fontWeight: 700,
+                  cursor: !editStatement.trim() ? 'not-allowed' : 'pointer'
+                }}
               >
                 {t('edit.save')}
               </button>
