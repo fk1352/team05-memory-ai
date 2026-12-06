@@ -133,7 +133,10 @@ export default function CapturePage() {
             })}
           </p>
           <p className="saved-statement">{t('capture.success.quoted', { text: save.memory.statement })}</p>
+tv6124-patch-4
           {save.entities?.length > 0 && <EntityList entities={save.entities} />}
+
+ main
           {save.deleteStep === 'confirm' || save.deleteStep === 'deleting' ? (
             <div className="delete-confirm" role="group" aria-labelledby="delete-confirm-title">
               <p id="delete-confirm-title"><strong>{t('capture.deleteSaved.confirmTitle')}</strong></p>
