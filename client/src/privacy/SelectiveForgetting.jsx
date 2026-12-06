@@ -68,7 +68,7 @@ function ConfirmDeleteModal({ memories, busy, onCancel, onConfirm }) {
   );
 }
 
-export default function SelectiveForgetting() {
+export default function SelectiveForgetting({ onNavigate }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language || 'en';
 
@@ -101,12 +101,6 @@ export default function SelectiveForgetting() {
     setStatus('loading');
     fetchData();
   }
-
-  useEffect(() => {
-    if (!toast) return undefined;
-    const timer = setTimeout(() => setToast(null), 6000);
-    return () => clearTimeout(timer);
-  }, [toast]);
 
   const collator = new Intl.Collator(locale, { sensitivity: 'base' });
   const sorted = [...memories].sort((a, b) => collator.compare(a.category, b.category) || collator.compare(a.statement, b.statement));
@@ -150,6 +144,25 @@ export default function SelectiveForgetting() {
     <section aria-labelledby="pv-forget-heading">
       <h2 id="pv-forget-heading">{t('privacy.forget.heading')}</h2>
       <p>{t('privacy.forget.intro')}</p>
+
+      <div role="status" aria-live="polite">
+        {toast !== null && (
+          <div className="pv-alert pv-alert-success">
+            <span>
+              <strong>{t('privacy.result.success', { count: toast })}</strong>
+              {t('privacy.result.verifyHint')}
+            </span>
+            <span className="pv-alert-actions">
+              <button type="button" className="pv-btn" onClick={() => onNavigate?.('audit')}>
+                {t('privacy.result.viewLog')}
+              </button>
+              <button type="button" className="pv-btn" onClick={() => setToast(null)} aria-label={t('privacy.result.dismiss')}>
+                ×
+              </button>
+            </span>
+          </div>
+        )}
+      </div>
 
       {deleteError && (
         <div className="pv-alert pv-alert-error" role="alert">
@@ -248,16 +261,6 @@ export default function SelectiveForgetting() {
         />
       )}
 
-      <div className="pv-toast" role="status" aria-live="polite">
-        {toast !== null && (
-          <div className="pv-alert pv-alert-success">
-            <span>{t('privacy.result.success', { count: toast })}</span>
-            <button type="button" className="pv-btn" onClick={() => setToast(null)} aria-label={t('privacy.result.dismiss')}>
-              ×
-            </button>
-          </div>
-        )}
-      </div>
     </section>
   );
 }

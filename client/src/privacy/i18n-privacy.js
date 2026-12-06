@@ -66,6 +66,8 @@ const en = {
       success_other: '{{count}} memories deleted',
       failedTitle: 'Deletion failed',
       dismiss: 'Close message',
+      verifyHint: 'You can check it in the audit log.',
+      viewLog: 'View in audit log',
     },
     audit: {
       heading: 'Audit log',
@@ -164,6 +166,8 @@ const hr = {
       success_other: 'Izbrisano je {{count}} memorija',
       failedTitle: 'Brisanje nije uspjelo',
       dismiss: 'Zatvori poruku',
+      verifyHint: 'Možete to provjeriti u zapisniku promjena.',
+      viewLog: 'Prikaži u zapisniku promjena',
     },
     audit: {
       heading: 'Zapisnik promjena',
@@ -258,6 +262,8 @@ const de = {
       success_other: '{{count}} Erinnerungen gelöscht',
       failedTitle: 'Löschen fehlgeschlagen',
       dismiss: 'Meldung schließen',
+      verifyHint: 'Sie können das im Änderungsprotokoll prüfen.',
+      viewLog: 'Im Änderungsprotokoll anzeigen',
     },
     audit: {
       heading: 'Änderungsprotokoll',

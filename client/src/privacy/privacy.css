@@ -235,6 +235,7 @@
 .pv-alert-error { background: var(--pv-danger-soft); border-color: var(--pv-danger); color: var(--pv-danger); }
 .pv-alert-success { background: var(--pv-ok-soft); border-color: var(--pv-ok); color: var(--pv-ok); }
 .pv-alert strong { display: block; }
+.pv-alert-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .pv-backdrop {
   position: fixed;

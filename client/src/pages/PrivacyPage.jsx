@@ -32,7 +32,7 @@ export default function PrivacyPage({ userId = 1 }) {
       </nav>
 
       {section === 'dashboard' && <PrivacyDashboard userId={userId} onNavigate={setSection} />}
-      {section === 'forget' && <SelectiveForgetting />}
+      {section === 'forget' && <SelectiveForgetting onNavigate={setSection} />}
       {section === 'audit' && <AuditLogTimeline />}
     </div>
   );
