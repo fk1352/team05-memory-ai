@@ -19,13 +19,13 @@
     "typeLegend": "Art",
     "type": {
       "fact": "Tatsache",
-      "inference": "Vermutung"
+      "inference": "KI-Vermutung (Inferenz)"
     },
     "typeHelp": {
-      "fact": "Du hast es selbst gesagt, deshalb wird es als bestätigt gespeichert.",
-      "inference": "Eine Vermutung. Sie wird unbestätigt gespeichert, damit du sie später bestätigen kannst."
+      "fact": "Du hast es selbst gesagt, deshalb wird es als bestätigte Tatsache gespeichert.",
+      "inference": "Eine KI-Vermutung: Du hast das nicht direkt gesagt, die App hält es nur für möglich. Sie wird als unbestätigt gespeichert, und du kannst sie später bestätigen oder ändern."
     },
-    "confidence": "Sicherheit: {{value}}",
+    "confidence": "Die KI ist sich zu {{value}} sicher",
     "statementLabel": "Text der Erinnerung",
     "categoryLabel": "Kategorie",
     "whyTitle": "Warum dieser Vorschlag?",

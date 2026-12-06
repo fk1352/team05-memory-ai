@@ -19,13 +19,13 @@
     "typeLegend": "Type",
     "type": {
       "fact": "Fact",
-      "inference": "Inference"
+      "inference": "AI guess (inference)"
     },
     "typeHelp": {
-      "fact": "You said it, so it is saved as verified.",
-      "inference": "A guess. It is saved unverified so you can confirm it later."
+      "fact": "You said it yourself, so it is saved as a confirmed fact.",
+      "inference": "An AI guess: you didn't say this directly, so the app only thinks it might be true. It is saved as unconfirmed, and you can confirm or change it later."
     },
-    "confidence": "Confidence: {{value}}",
+    "confidence": "The AI is {{value}} sure",
     "statementLabel": "Memory text",
     "categoryLabel": "Category",
     "whyTitle": "Why this suggestion?",
