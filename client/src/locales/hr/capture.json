@@ -20,13 +20,13 @@
     "typeLegend": "Vrsta",
     "type": {
       "fact": "Činjenica",
-      "inference": "Pretpostavka"
+      "inference": "AI pretpostavka (zaključak)"
     },
     "typeHelp": {
-      "fact": "Vi ste to rekli, pa se sprema kao potvrđeno.",
-      "inference": "Pretpostavka. Sprema se nepotvrđena kako biste je kasnije mogli potvrditi."
+      "fact": "Sami ste to rekli, pa se sprema kao potvrđena činjenica.",
+      "inference": "AI pretpostavka: niste to izravno rekli, pa aplikacija samo misli da bi moglo biti točno. Sprema se kao nepotvrđeno, a kasnije je možete potvrditi ili promijeniti."
     },
-    "confidence": "Pouzdanost: {{value}}",
+    "confidence": "Sigurnost AI-ja: {{value}}",
     "statementLabel": "Tekst sjećanja",
     "categoryLabel": "Kategorija",
     "whyTitle": "Zašto ovaj prijedlog?",
@@ -39,6 +39,7 @@
     },
     "entitiesLabel": "Spomenuto",
     "save": "Spremi sjećanje",
+    "offlineSave": "Niste na mreži, pa se ovo još ne može spremiti. Vaš tekst ostaje ovdje. Pritisnite Spremi ponovno kad se veza vrati.",
     "saving": "Spremanje…",
     "sourceInfo": "Zaslon za unos, {{date}}",
     "success": {
@@ -48,7 +49,7 @@
       "quoted": "„{{text}}”"
     },
     "errors": {
-      "statementRequired": "Najprije napišite rečenicu.",
+      "statementRequired": "Najprije napišite kratku rečenicu s riječima, na primjer „Ponedjeljkom imam jogu”.",
       "statementTooLong_one": "Neka bude kraće od {{count}} znaka.",
       "statementTooLong_few": "Neka bude kraće od {{count}} znaka.",
       "statementTooLong_other": "Neka bude kraće od {{count}} znakova.",

@@ -108,6 +108,11 @@ function findEntities(text) {
   return found.slice(0, 5);
 }
 
+/** At least two letters in a row, so "......" or "!!!" is not saved as a memory. */
+function hasWords(text) {
+  return /\p{L}{2,}/u.test(text);
+}
+
 function normaliseStatement(text) {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (!clean) return '';
@@ -124,7 +129,7 @@ function normaliseStatement(text) {
  */
 export function extractMemory(text) {
   const statement = normaliseStatement(text ?? '');
-  if (statement.length < 3) return null;
+  if (statement.length < 3 || !hasWords(statement)) return null;
 
   const lower = statement.toLocaleLowerCase();
   const tokens = words(lower);

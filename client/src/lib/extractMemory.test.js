@@ -48,3 +48,10 @@ test('no first person and no hedge → inference at 60 %', () => {
   assert.equal(m.memory_type, 'inference');
   assert.equal(m.confidence_score, 0.6);
 });
+
+test('only dots or symbols → null, so nonsense is not saved', () => {
+  assert.equal(extractMemory('......'), null);
+  assert.equal(extractMemory('!!! ??? ...'), null);
+  assert.equal(extractMemory('12 34'), null);
+  assert.notEqual(extractMemory('Yoga on Mondays'), null);
+});

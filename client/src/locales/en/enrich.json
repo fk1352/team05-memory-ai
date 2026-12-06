@@ -11,8 +11,8 @@
     "fallback": "There is no article in your language, so this is the English one.",
     "ambiguous": "Several Wikipedia articles match “{{term}}”.",
     "notFound": "No Wikipedia article found for “{{term}}”. That's fine, you can still save the memory.",
-    "timeout": "Wikipedia took too long to answer.",
-    "error": "Wikipedia can't be reached right now.",
+    "timeout": "Wikipedia took too long to answer. That's fine: you can still save your memory, or try again.",
+    "error": "Wikipedia can't be reached right now. That's fine: you can still save your memory, or try again.",
     "offline": "You're offline. Context loads again when you're back online.",
     "retry": "Try again",
     "meta": "{{source}} · {{fetched}}"
