@@ -121,6 +121,12 @@
   margin-block-start: 8px;
 }
 
+.pv-status[data-paused='true'] { color: var(--pv-danger); }
+.pv-status[data-paused='false'] { color: var(--pv-ok); }
+
+.pv-switch-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pv-switch-state { font-weight: 700; font-size: 0.85rem; color: var(--pv-ink); }
+
 .pv-links { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 8px; }
 
 .pv-btn {

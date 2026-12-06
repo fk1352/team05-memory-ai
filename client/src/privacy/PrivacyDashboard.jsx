@@ -124,21 +124,26 @@ export default function PrivacyDashboard({ userId = 1, onNavigate }) {
                 <p id="pv-pause-help" style={{ margin: '4px 0 0' }}>
                   {t('privacy.dashboard.pauseHelp')}
                 </p>
-                <p className="pv-status">
+                <p className="pv-status" data-paused={settings.memory_paused ? 'true' : 'false'}>
                   <span aria-hidden="true">{settings.memory_paused ? '⏸' : '●'}</span>
                   {settings.memory_paused ? t('privacy.dashboard.statusPaused') : t('privacy.dashboard.statusOn')}
                 </p>
               </div>
-              <button
-                type="button"
-                role="switch"
-                className="pv-switch"
-                aria-checked={settings.memory_paused}
-                aria-labelledby="pv-pause-label"
-                aria-describedby="pv-pause-help"
-                disabled={saving}
-                onClick={togglePause}
-              />
+              <div className="pv-switch-wrap">
+                <button
+                  type="button"
+                  role="switch"
+                  className="pv-switch"
+                  aria-checked={settings.memory_paused}
+                  aria-labelledby="pv-pause-label"
+                  aria-describedby="pv-pause-help"
+                  disabled={saving}
+                  onClick={togglePause}
+                />
+                <span className="pv-switch-state" aria-hidden="true">
+                  {settings.memory_paused ? t('privacy.dashboard.switchOn') : t('privacy.dashboard.switchOff')}
+                </span>
+              </div>
             </div>
             {saveError && (
               <div className="pv-alert pv-alert-error" role="alert" style={{ marginBlockStart: 12 }}>
